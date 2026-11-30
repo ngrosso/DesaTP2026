@@ -82,6 +82,8 @@ public final class Ordenamientos {
 
     /** Ordenar in-place; elegir un algoritmo de fuerza bruta. */
     public static void ordenarFuerzaBruta(Expedicion[] arrExpedicion, int criterio) {
+        long inicio = System.nanoTime(), fin;
+
         if (arrExpedicion != null) {
 
             System.out.println("Antes de ordenar");
@@ -103,10 +105,15 @@ public final class Ordenamientos {
             System.out.println("Despues de ordenar");
             mostrarArreglo(arrExpedicion);
         }
+
+        fin = System.nanoTime() - inicio;
+        System.out.println("El metodo tardo: " + fin);
     }
 
     /** Ordenar in-place; elegir Heap Sort, Quick Sort o Merge Sort. */
     public static void ordenarDivideVenceras(Expedicion[] arrExpedicion, int criterio) {
+        long inicio = System.nanoTime(), fin;
+
         if (arrExpedicion != null) {
             System.out.println("Antes de ordenar");
             mostrarArreglo(arrExpedicion);
@@ -117,8 +124,10 @@ public final class Ordenamientos {
 
             System.out.println("Despues de ordenar");
             mostrarArreglo(arrExpedicion);
-
         }
+
+        fin = System.nanoTime() - inicio;
+        System.out.println("El metodo tardo: " + fin);
     }
 
     public static void mergeSort(Expedicion[] arrExpedicion, int izq, int der, int criterio) {
