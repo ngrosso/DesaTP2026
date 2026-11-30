@@ -16,10 +16,10 @@ public class Main {
         Expedicion[] expediciones = new Expedicion[exploradores.length];
         Scanner teclado = new Scanner(System.in);
         Sector sector;
-        int opcion = -1, opcion2 = -1, opcion3 = -1, fila, columna, tipo;
+        int opcion = -1, opcion2 = -1, opcion3 = -1, fila, columna, tipo, cantidad, indice = 0;
 
         do {
-            System.out.println("\n1. Mostrar Mapa  2. Informe  3. Explorar  4. Ordenar  5. Modificar  6. Clonar y mostrar ciudad  0. Salir");
+            System.out.println("\n1. Mostrar Mapa  2. Informe  3. Explorar  4. Ordenar  5. Modificar  6. Clonar y mostrar ciudad  7. Expediciones continuas 0. Salir");
             System.out.print("Opción: ");
             if (!teclado.hasNextInt()) {
                 teclado.nextLine();
@@ -34,12 +34,14 @@ public class Main {
                     ciudad.informeGeneral();
                     break;
                 case 3:
+                    expediciones = cargarExpedicion(expediciones, indice + 5);
                     // Ejemplo de llamada, podria cambiar
                     for (int i = 0; i < exploradores.length; i++) {
-                        expediciones[i] = explorar(ciudad, exploradores[i], i);
-                        if (expediciones[i].getCeldasVisitadas() != 0) {
-                            System.out.println("Info de la expedicion: " + expediciones[i].toString());
+                        expediciones[indice] = explorar(ciudad, exploradores[i], i);
+                        if (expediciones[indice].getCeldasVisitadas() != 0) {
+                            System.out.println("Info de la expedicion: " + expediciones[indice].toString());
                         }
+                        indice++;
                     }
                     break;
                 case 4:
@@ -181,6 +183,18 @@ public class Main {
                     Ciudad ciudadClon = ciudad.clonar();
                     ciudadClon.mostrarMapa();
                     break;
+                case 7:
+                    System.out.print("Ingrese la cantidad expediciones continuas que quiere realizar: ");
+                    cantidad = teclado.nextInt();
+                    expediciones = cargarExpedicion(expediciones, indice + cantidad);
+                    for (int i = 0; i < cantidad;){
+                        for (int j = 0; j < exploradores.length && i < cantidad; j++){
+                            expediciones[indice] = explorar(ciudad, exploradores[j], indice);
+                            i++;
+                            indice++;
+                        }
+                    }
+                    break;
                 case 0:
                     System.out.println("Fin");
                     break;
@@ -232,7 +246,7 @@ public class Main {
      * El auxiliar debe incluir casos base y cuatro llamadas recursivas.
      */
     private static int explorarDesde(Ciudad ciudad, Explorador explorador, boolean[][] visitadas, int fila, int columna,
-            int[] contadorVisitadas) {
+                                     int[] contadorVisitadas) {
 
         int tesorosEncontrados = 0;
         if (!ciudad.esTransitable(fila, columna) || visitadas[fila][columna]) {
@@ -294,5 +308,15 @@ public class Main {
         }
         if (!volver)
             System.out.println("Metodo: " + metodoStr + " | Criterio: " + criterioStr);
+    }
+
+    public static Expedicion[] cargarExpedicion(Expedicion[] exp, int indice) {
+        Expedicion[] expedicions = new Expedicion[indice];
+
+        for (int i = 0; i < exp.length; i++){
+            expedicions[i] = exp[i];
+        }
+
+        return expedicions;
     }
 }
