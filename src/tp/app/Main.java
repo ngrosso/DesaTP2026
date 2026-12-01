@@ -19,7 +19,8 @@ public class Main {
         int opcion = -1, opcion2 = -1, opcion3 = -1, fila, columna, tipo, cantidad, indice = 0;
 
         do {
-            System.out.println("\n1. Mostrar Mapa  2. Informe  3. Explorar  4. Ordenar  5. Modificar  6. Clonar y mostrar ciudad  7. Expediciones continuas 0. Salir");
+            System.out.println(
+                    "\n1. Mostrar Mapa  2. Informe  3. Explorar  4. Ordenar  5. Modificar  6. Clonar y mostrar ciudad  7. Expediciones continuas 0. Salir");
             System.out.print("Opción: ");
             if (!teclado.hasNextInt()) {
                 teclado.nextLine();
@@ -65,7 +66,7 @@ public class Main {
                                     do {
                                         System.out.println("Elija el criterio para ordenar");
                                         System.out.println(
-                                                "\n1. Puntaje  2. Tesoros  3. Tiempo  4. Celdas Recorridas  0. Volver");
+                                                "\n1. Puntaje  2. Tesoros  3. Tiempo  4. Celdas Recorridas 5. Tiempo al reves 0. Volver");
                                         System.out.print("Opcion: ");
                                         if (!teclado.hasNextInt()) {
                                             teclado.nextLine();
@@ -86,6 +87,9 @@ public class Main {
                                             case 4:
                                                 Ordenamientos.ordenarFuerzaBruta(expedicionesClon, 4);
                                                 break;
+                                            case 5:
+                                                Ordenamientos.ordenarFuerzaBruta(expedicionesClon, 5);
+                                                break;
                                             case 0:
                                                 break;
                                             default:
@@ -98,7 +102,7 @@ public class Main {
                                     do {
                                         System.out.println("Elija el criterio para ordenar");
                                         System.out.println(
-                                                "\n1. Puntaje  2. Tesoros  3. Tiempo  4. Celdas Recorridas  0. Volver");
+                                                "\n1. Puntaje  2. Tesoros  3. Tiempo  4. Celdas Recorridas 5. Tiempo al reves 0. Volver");
                                         System.out.print("Opcion: ");
                                         if (!teclado.hasNextInt()) {
                                             teclado.nextLine();
@@ -118,6 +122,9 @@ public class Main {
                                                 break;
                                             case 4:
                                                 Ordenamientos.ordenarDivideVenceras(expedicionesClon, 4);
+                                                break;
+                                            case 5:
+                                                Ordenamientos.ordenarDivideVenceras(expedicionesClon, 5);
                                                 break;
                                             case 0:
                                                 break;
@@ -187,8 +194,9 @@ public class Main {
                     System.out.print("Ingrese la cantidad expediciones continuas que quiere realizar: ");
                     cantidad = teclado.nextInt();
                     expediciones = cargarExpedicion(expediciones, indice + cantidad);
-                    for (int i = 0; i < cantidad;){
-                        for (int j = 0; j < exploradores.length && i < cantidad; j++){
+                    int i = 0;
+                    while (i < cantidad) {
+                        for (int j = 0; j < exploradores.length && i < cantidad; j++) {
                             expediciones[indice] = explorar(ciudad, exploradores[j], indice);
                             i++;
                             indice++;
@@ -246,7 +254,7 @@ public class Main {
      * El auxiliar debe incluir casos base y cuatro llamadas recursivas.
      */
     private static int explorarDesde(Ciudad ciudad, Explorador explorador, boolean[][] visitadas, int fila, int columna,
-                                     int[] contadorVisitadas) {
+            int[] contadorVisitadas) {
 
         int tesorosEncontrados = 0;
         if (!ciudad.esTransitable(fila, columna) || visitadas[fila][columna]) {
@@ -313,7 +321,7 @@ public class Main {
     public static Expedicion[] cargarExpedicion(Expedicion[] exp, int indice) {
         Expedicion[] expedicions = new Expedicion[indice];
 
-        for (int i = 0; i < exp.length; i++){
+        for (int i = 0; i < exp.length; i++) {
             expedicions[i] = exp[i];
         }
 

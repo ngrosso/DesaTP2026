@@ -72,6 +72,19 @@ public final class Ordenamientos {
                 }
                 break;
 
+            case 5:
+                if (expedicionA.getTiempoNanos() > expedicionB.getTiempoNanos()) {
+                    aux = -1;
+                } else if (expedicionA.getTiempoNanos() < expedicionB.getTiempoNanos()) {
+                    aux = 1;
+                } else {
+                    if (expedicionA.getId() > expedicionB.getId()) {
+                        aux = -1;
+                    } else if (expedicionA.getId() < expedicionB.getId()) {
+                        aux = 1;
+                    }
+                }
+                break;
             default:
                 System.out.println("Criterio invalido");
                 break;
@@ -86,8 +99,8 @@ public final class Ordenamientos {
 
         if (arrExpedicion != null) {
 
-            System.out.println("Antes de ordenar");
-            mostrarArreglo(arrExpedicion);
+            // System.out.println("Antes de ordenar");
+            // mostrarArreglo(arrExpedicion);
 
             if (arrExpedicion.length > 1) {
                 for (int i = 1; i < arrExpedicion.length; i++) {
@@ -102,8 +115,8 @@ public final class Ordenamientos {
                 }
             }
 
-            System.out.println("Despues de ordenar");
-            mostrarArreglo(arrExpedicion);
+            // System.out.println("Despues de ordenar");
+            // mostrarArreglo(arrExpedicion);
         }
 
         fin = System.nanoTime() - inicio;
@@ -115,15 +128,15 @@ public final class Ordenamientos {
         long inicio = System.nanoTime(), fin;
 
         if (arrExpedicion != null) {
-            System.out.println("Antes de ordenar");
-            mostrarArreglo(arrExpedicion);
+            // System.out.println("Antes de ordenar");
+            // mostrarArreglo(arrExpedicion);
 
             if (arrExpedicion.length > 1) {
                 mergeSort(arrExpedicion, 0, arrExpedicion.length - 1, criterio);
             }
 
-            System.out.println("Despues de ordenar");
-            mostrarArreglo(arrExpedicion);
+            // System.out.println("Despues de ordenar");
+            // mostrarArreglo(arrExpedicion);
         }
 
         fin = System.nanoTime() - inicio;
