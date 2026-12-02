@@ -183,7 +183,7 @@ public class Main {
                             sector = new Sector(tipo, 0);
                             break;
                     }
-                    ciudad.modificar(fila, columna, sector);
+                    ciudad.modificarPosicion(fila, columna, sector);
 
                     break;
                 case 6:
