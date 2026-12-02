@@ -59,7 +59,7 @@ public class Ciudad {
         return sectores[fila][columna];
     }
 
-    public void modificar(int fila, int columna, Sector sector) {
+    public void modificarPosicion(int fila, int columna, Sector sector) {
         // TO DO: validar posición y asignar nuevo tipo.
         if (posicionValida(fila, columna)) {
             sectores[fila][columna] = sector;
