@@ -78,7 +78,7 @@ public class Ciudad {
      * @param fila
      * @param columna
      * @param sector
-     */
+    */
     public void modificar(int fila, int columna, Sector sector) {
         // TO DO: validar posición y asignar nuevo tipo.
         if (posicionValida(fila, columna)) {
