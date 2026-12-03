@@ -231,7 +231,6 @@ public class Main {
         }
         explorador.reiniciarResultados();
         int[] contadorVisitadas = new int[1];
-        long inicio = System.nanoTime();
         boolean[][] visitadas = new boolean[ciudad.getFilas()][ciudad.getColumnas()];
 
         System.out.println("Explorador pos=(" + explorador.getFila() + "," + explorador.getColumna() +
@@ -239,6 +238,7 @@ public class Main {
                 "valida=" + ciudad.posicionValida(explorador.getFila(), explorador.getColumna()) +
                 " | transitable=" + ciudad.esTransitable(explorador.getFila(), explorador.getColumna()));
 
+        long inicio = System.nanoTime();
         int tesoros = explorarDesde(ciudad, explorador, visitadas, explorador.getFila(),
                 explorador.getColumna(), contadorVisitadas);
 
