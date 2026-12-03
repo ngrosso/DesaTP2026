@@ -42,6 +42,13 @@ public class Ciudad {
         return sectores[0].length;
     }
 
+    /**
+     * Revisa que la posicion dada por fila y columna este dentro de la matriz
+     * 
+     * @param fila
+     * @param columna
+     * @return true / false
+     */
     public boolean posicionValida(int fila, int columna) {
         boolean existe = false;
         if (sectores != null && fila >= 0 && fila < sectores.length) {
@@ -52,6 +59,12 @@ public class Ciudad {
         return existe;
     }
 
+    /**
+     * 
+     * @param fila
+     * @param columna
+     * @return un Sector dada fila y columna de la matriz
+     */
     public Sector getSector(int fila, int columna) {
         if (!posicionValida(fila, columna)) {
             throw new IndexOutOfBoundsException();
@@ -59,6 +72,13 @@ public class Ciudad {
         return sectores[fila][columna];
     }
 
+    /**
+     * Dada una posicion en la matriz modifica el sector por otro
+     * 
+     * @param fila
+     * @param columna
+     * @param sector
+     */
     public void modificar(int fila, int columna, Sector sector) {
         // TO DO: validar posición y asignar nuevo tipo.
         if (posicionValida(fila, columna)) {
@@ -66,6 +86,14 @@ public class Ciudad {
         }
     }
 
+    /**
+     * Verifica si la matriz es transitable, lo es cuando la posicion es valida y la
+     * posicion no es nula (una pared)
+     * 
+     * @param fila
+     * @param columna
+     * @return true / false
+     */
     public boolean esTransitable(int fila, int columna) {
         boolean paso = false;
 
@@ -76,6 +104,11 @@ public class Ciudad {
         return paso;
     }
 
+    /**
+     * Cuenta la cantidad de tesoros encontrados en la ciudad
+     * 
+     * @return cantidad tesoros
+     */
     public int contarTesoros() {
         int cont = 0;
 
@@ -90,6 +123,11 @@ public class Ciudad {
         return cont;
     }
 
+    /**
+     * Cuenta la cantidad de trampas encontradas en la ciudad
+     * 
+     * @return cantidad trampas
+     */
     public int contarTrampas() {
         int cont = 0;
 
@@ -104,6 +142,11 @@ public class Ciudad {
         return cont;
     }
 
+    /**
+     * Cuenta la cantidad de Sectores transitables en la ciudad
+     * 
+     * @return cantidad transitables
+     */
     public int contarTransitables() {
         int cont = 0;
 
@@ -118,6 +161,11 @@ public class Ciudad {
         return cont;
     }
 
+    /**
+     * Calcula la cantidad de tesoros por fila
+     * 
+     * @return arreglo con la cantidad de tesoros por fila
+     */
     public int[] tesorosPorFila() {
         int[] arr = new int[sectores.length];
         int cont = 0;
@@ -135,6 +183,11 @@ public class Ciudad {
         return arr;
     }
 
+    /**
+     * Calcula la cantidad de tesoros por columna
+     * 
+     * @return arreglo con la cantidad de tesoros por columna
+     */
     public int[] tesorosPorColumna() {
         int[] contPorCol = new int[0];
 
@@ -158,6 +211,11 @@ public class Ciudad {
         return contPorCol;
     }
 
+    /**
+     * Calcula la cantidad de trampas por fila
+     * 
+     * @return arreglo con la cantidad de trampas por fila
+     */
     public int[] trampasPorFila() {
         int[] arr = new int[sectores.length];
         int cont = 0;
@@ -175,6 +233,11 @@ public class Ciudad {
         return arr;
     }
 
+    /**
+     * Calcula la cantidad de trampas por columna
+     * 
+     * @return arreglo con la cantidad de trampas por columna
+     */
     public int[] trampasPorColumna() {
         int[] retorno;
         if (sectores == null || sectores.length == 0 || sectores[0].length == 0) {
@@ -201,6 +264,9 @@ public class Ciudad {
 
     /**
      * En caso de empate devolver el índice menor; si no hay tesoros, devolver 0.
+     * Calcula y devuelve la fila con mas tesoros
+     * 
+     * @return numero de fila con mas tesoros 
      */
     public int filaConMasTesoros() {
         int cont = 0, contM = 0, ind = 0;
@@ -221,6 +287,11 @@ public class Ciudad {
         return ind;
     }
 
+    /**
+     * Calcula y devuelve la columna con mas tesoros 
+     * 
+     * @return numero de columna con mas tesoros
+     */
     public int columnaConMasTesoros() {
         int maxTesoros = 0;
         int indColMax = 0;
@@ -245,6 +316,9 @@ public class Ciudad {
         return indColMax;
     }
 
+    /**
+     * Muestra el mapa de la ciudad como emojis
+     */
     public void mostrarMapa() {
         // Imprime por pantalla la matriz de la ciudad
         // Ver que métodos ya existentes pueden utilizar y completar lo que falte.
@@ -266,8 +340,12 @@ public class Ciudad {
         }
     }
 
+    /**
+     * Dada la ciudad actual, la clona
+     * 
+     * @return clon de la ciudad
+     */
     public Ciudad clonar() {
-        // Retorna una ciudad que es una copia de la ciudad actual.
         Ciudad ciudadClon = new Ciudad(sectores.length, sectores[0].length);
 
         for (int i = 0; i < ciudadClon.getFilas(); i++) {
@@ -279,6 +357,9 @@ public class Ciudad {
         return ciudadClon;
     }
 
+    /**
+     * Muestra un informe con toda la informacion sobre la ciudad actual
+     */
     public void informeGeneral() {
         System.out.println("La cantidad de tesoros en la ciudad es de " + contarTesoros());
         System.out.println("La cantidad de trampas en la ciudad es de " + contarTrampas());
@@ -295,6 +376,10 @@ public class Ciudad {
         System.out.println("La columna con mas tesoros es: " + columnaConMasTesoros());
     }
 
+    /**
+     * Utilidad para mostrar arreglos por pantalla, especialmente los tesoros y trampas por filas y columnas
+     * @param arregloValores 
+     */
     public static void mostrarArregloConteo(int[] arregloValores) {
         if (arregloValores == null || arregloValores.length == 0) {
             System.out.println(" (sin datos)");
